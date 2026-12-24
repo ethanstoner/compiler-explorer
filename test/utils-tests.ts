@@ -83,6 +83,13 @@ describe('Expands tabs', () => {
         expect(utils.expandTabs('0123456\t7A')).toEqual('0123456 7A');
         expect(utils.expandTabs('01234567\tA')).toEqual('01234567        A');
     });
+    it('several tabs in one line', () => {
+        expect(utils.expandTabs('a\tb\tc')).toEqual('a       b       c');
+        expect(utils.expandTabs('0\t12\t345\t6')).toEqual('0       12      345     6');
+        expect(utils.expandTabs('\tmovl\t%edi, -4(%rbp)\t# num, num')).toEqual(
+            '        movl    %edi, -4(%rbp)  # num, num',
+        );
+    });
 });
 
 describe('Parses compiler output', () => {
